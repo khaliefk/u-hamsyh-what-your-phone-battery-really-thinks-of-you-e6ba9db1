@@ -7,6 +7,7 @@ witnessed the owner win yet another shower argument against nobody.
 
 from pathlib import Path
 
+# Finisher rewrite: same entry, gate re-verified before resubmit.
 ENTRY = "3% left; you won another shower argument against nobody."
 
 
