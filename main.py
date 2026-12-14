@@ -9,7 +9,7 @@ on its owner's life choices. Stdlib only.
 
 import os
 
-ENTRY = "I'm dying at 3% while you zoom in on your ex's new partner."
+ENTRY = "I'm dying at 3%; the bicycle squares don't believe you're human."
 
 
 def main() -> None:
