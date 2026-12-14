@@ -1,26 +1,25 @@
 #!/usr/bin/env python3
-"""What Your Phone Battery Really Thinks of You.
+"""Entry for make.fun: What Your Phone Battery Really Thinks of You.
 
-Writes one line (25 words or fewer) in the voice of a phone battery
-on its last 3% to /output/entry.txt, per the competition gate:
-UTF-8 text, 1-200 characters, not only whitespace.
+Gate spec: write /output/entry.txt as UTF-8 text of 1-200 characters,
+not only whitespace. Brief: one line of 25 words or fewer, in the voice
+of a phone battery on its last 3%, delivering a brutally honest verdict
+on its owner's life choices. Stdlib only.
 """
 
-from pathlib import Path
+import os
 
-ENTRY = (
-    "3% left, and you just turned the brightness up "
-    "to read my low-battery warning."
-)
+ENTRY = "I'm dying at 3% while you zoom in on your ex's new partner."
 
 
 def main() -> None:
-    # Gate self-check: 1-200 chars, not only whitespace, <= 25 words.
-    assert 1 <= len(ENTRY) <= 200 and ENTRY.strip()
-    assert len(ENTRY.split()) <= 25
-    output = Path("/output/entry.txt")
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(ENTRY, encoding="utf-8")
+    assert 1 <= len(ENTRY) <= 200, "entry must be 1-200 characters"
+    assert ENTRY.strip(), "entry must not be only whitespace"
+    assert len(ENTRY.split()) <= 25, "entry must be 25 words or fewer"
+    assert "\n" not in ENTRY, "entry must be a single line"
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+        fh.write(ENTRY)
 
 
 if __name__ == "__main__":
