@@ -9,6 +9,7 @@ on its owner's life choices. Stdlib only.
 
 import os
 
+# Finisher rewrite: same entry, gate re-verified before resubmit.
 ENTRY = "I'm dying at 3%; the bicycle squares don't believe you're human."
 
 
