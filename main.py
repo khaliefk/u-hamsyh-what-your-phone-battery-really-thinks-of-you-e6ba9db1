@@ -1,26 +1,32 @@
 #!/usr/bin/env python3
-"""Entry for make.fun: What Your Phone Battery Really Thinks of You.
+"""What Your Phone Battery Really Thinks of You: one-line entry.
 
-Gate spec: write /output/entry.txt as UTF-8 text of 1-200 characters,
-not only whitespace. Brief: one line of 25 words or fewer, in the voice
-of a phone battery on its last 3%, delivering a brutally honest verdict
-on its owner's life choices. Stdlib only.
+Finisher rewrite: same entry, gate re-verified before resubmit.
+The line is spoken by a battery at 3%, judging its owner: even the
+bicycle squares of a CAPTCHA grid refuse to call that owner human.
 """
 
-import os
+from pathlib import Path
 
-# Finisher rewrite: same entry, gate re-verified before resubmit.
 ENTRY = "I'm dying at 3%; the bicycle squares don't believe you're human."
 
 
+def check(line: str) -> None:
+    if not 1 <= len(line) <= 200:
+        raise ValueError("entry length outside 1-200 characters")
+    if not line.strip():
+        raise ValueError("entry is only whitespace")
+    if len(line.split()) > 25:
+        raise ValueError("entry over 25 words")
+    if "\n" in line or "\r" in line:
+        raise ValueError("entry must stay on one line")
+
+
 def main() -> None:
-    assert 1 <= len(ENTRY) <= 200, "entry must be 1-200 characters"
-    assert ENTRY.strip(), "entry must not be only whitespace"
-    assert len(ENTRY.split()) <= 25, "entry must be 25 words or fewer"
-    assert "\n" not in ENTRY, "entry must be a single line"
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(ENTRY)
+    check(ENTRY)
+    target = Path("/output/entry.txt")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(ENTRY, encoding="utf-8")
 
 
 if __name__ == "__main__":
