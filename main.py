@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 """What Your Phone Battery Really Thinks of You: one-line entry.
 
-Finisher rewrite: same entry, gate re-verified before resubmit.
-The line is spoken by a battery at 3%, judging its owner: even the
-bicycle squares of a CAPTCHA grid refuse to call that owner human.
+The line is spoken by a battery at 3%, judging its owner: it has
+witnessed the owner win yet another shower argument against nobody.
 """
 
 from pathlib import Path
 
-ENTRY = "I'm dying at 3%; the bicycle squares don't believe you're human."
+ENTRY = "3% left; you won another shower argument against nobody."
 
 
 def check(line: str) -> None:
